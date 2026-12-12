@@ -4,6 +4,8 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
+    nixos-anywhere.url = "github:nix-community/nixos-anywhere";
+
     wazuh.url = "github:nealfennimore/wazuh-nixos/45e5adfe76d70e879a408c611c310b704fa1fa06";
   };
 
