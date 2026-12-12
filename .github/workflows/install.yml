@@ -13,6 +13,7 @@ on:
 jobs:
   build:
     runs-on: "nixos"
+    environment: production
     steps:
       - uses: actions/checkout@v6
       - name: Add target host to known_hosts
