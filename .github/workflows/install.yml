@@ -31,9 +31,18 @@ jobs:
         run: |
           printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > id_ed25519
           chmod 600 id_ed25519
+      - name: Stage Wazuh enrollment password
+        env:
+          WAZUH_AUTHD_PASS: ${{ secrets.WAZUH_AUTHD_PASS }}
+        run: |
+          install -d extra/var/lib
+          (umask 077; printf '%s' "$WAZUH_AUTHD_PASS" > extra/var/lib/wazuh-authd.pass)
       - name: Install to VM
         env:
           HOST: ${{ inputs.host }}
           CONFIGURATION: ${{ inputs.configuration }}
         run: |
-          nix run --inputs-from . nixos-anywhere -- --flake ".#$CONFIGURATION" --ssh-option UserKnownHostsFile=known_hosts -i id_ed25519 "builder@$HOST"
+          nix run --inputs-from . nixos-anywhere -- --flake ".#$CONFIGURATION" --extra-files extra --ssh-option UserKnownHostsFile=known_hosts -i id_ed25519 "builder@$HOST"
+      - name: Remove secrets from workspace
+        if: always()
+        run: rm -rf extra id_ed25519

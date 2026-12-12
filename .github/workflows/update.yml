@@ -31,9 +31,18 @@ jobs:
         run: |
           printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > id_ed25519
           chmod 600 id_ed25519
+      - name: Install Wazuh enrollment password
+        env:
+          HOST: ${{ inputs.host }}
+          WAZUH_AUTHD_PASS: ${{ secrets.WAZUH_AUTHD_PASS }}
+        run: |
+          printf '%s' "$WAZUH_AUTHD_PASS" | ssh -i id_ed25519 -o UserKnownHostsFile=known_hosts "builder@$HOST" 'sudo install -m 0400 -o root -g root /dev/stdin /var/lib/wazuh-authd.pass'
       - name: Install to VM
         env:
           HOST: ${{ inputs.host }}
           CONFIGURATION: ${{ inputs.configuration }}
         run: |
           NIX_SSHOPTS="-i id_ed25519 -o UserKnownHostsFile=known_hosts" nixos-rebuild switch --sudo --target-host "builder@$HOST" --flake ".#$CONFIGURATION"
+      - name: Remove secrets from workspace
+        if: always()
+        run: rm -f id_ed25519
