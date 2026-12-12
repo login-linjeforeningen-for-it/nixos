@@ -10,6 +10,7 @@
   services.wazuh-agent = {
     enable = true;
     manager.host = "54.37.233.253"; # secbee
+    agentAuthPasswordFile = "/var/lib/wazuh-authd.pass";
   };
   services.opkssh = rec {
     enable = true;
