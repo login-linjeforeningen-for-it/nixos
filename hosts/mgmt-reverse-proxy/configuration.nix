@@ -14,7 +14,10 @@
     pfsense.urls = ["https://10.20.0.10:10443"];
     truenas.urls = ["https://10.10.0.30"];
     usb.urls = ["https://10.20.0.91"];
-    wazuh.urls = ["https://54.37.233.253"];
+    wazuh = {
+      urls = ["https://54.37.233.253"];
+      extra.serversTransport = "wazuhTransport";
+    };
 
     pve = {
       urls = [
@@ -92,6 +95,10 @@ in {
 
     dynamicConfigOptions = {
       http.serversTransports.insecureTransport.insecureSkipVerify = true;
+      http.serversTransports.wazuhTransport = {
+        serverName = "wazuh.dashboard";
+        rootCAs = ["${./wazuh-dashboard.pem}"];
+      };
 
       http.middlewares.authentik.forwardAuth = {
         address = "https://authentik.login.no/outpost.goauthentik.io/auth/traefik";
