@@ -12,6 +12,11 @@
 
     clusterInit = true;
 
+    extraKubeletConfig = {
+      seccompDefault = true;
+      podPidsLimit = 8192;
+    };
+
     disable = [
       "traefik"
       "servicelb"
@@ -50,10 +55,6 @@
       - audit-log-maxage=30
       - audit-log-maxbackup=10
       - audit-log-maxsize=100
-
-    kubelet-arg:
-      - seccomp-default=true
-      - pod-max-pids=8192
   '';
 
   environment.etc."rancher/k3s/audit-policy.yaml".text = ''
