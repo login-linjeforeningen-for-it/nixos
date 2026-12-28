@@ -2,6 +2,7 @@
   imports = [
     ./disk-config.nix
     ./hardware-configuration.nix
+    ./signoz.nix
   ];
   nix.settings.experimental-features = ["nix-command" "flakes"];
   networking.hostName = host;
