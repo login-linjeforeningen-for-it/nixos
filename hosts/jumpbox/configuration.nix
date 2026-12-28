@@ -1,5 +1,6 @@
 {lib, ...}: {
   boot.initrd.availableKernelModules = ["ahci"];
+  boot.blacklistedKernelModules = ["qxl"];
   boot.loader.grub.efiSupport = true;
   boot.loader.grub.efiInstallAsRemovable = true;
   users.users.tekkom = {
