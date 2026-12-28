@@ -11,7 +11,6 @@
     idrac3.urls = ["https://10.10.0.19"];
     pelican.urls = ["http://10.30.0.101"];
     wings.urls = ["https://10.30.0.100"];
-    pfsense.urls = ["https://10.20.0.10:10443"];
     truenas.urls = ["https://10.10.0.30"];
     usb.urls = ["https://10.20.0.91"];
     wazuh = {
